@@ -1,0 +1,16 @@
+import pytest
+from rest_framework.test import APIClient
+from core.models import User
+
+
+@pytest.fixture
+def api_client():
+    return APIClient()
+
+
+@pytest.fixture
+def authenticate(api_client):
+    def wrapper(is_staff=False):
+        return api_client.force_authenticate(user=User(is_staff=is_staff))
+    
+    return wrapper

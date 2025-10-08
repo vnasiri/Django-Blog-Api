@@ -1,0 +1,39 @@
+[project]
+name = "django-blog-drf-main"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "django-debug-toolbar>=6.0.0",
+    "django>=5.2.7",
+    "django-axes>=8.0.0",
+    "django-filter>=25.2",
+    "djangorestframework>=3.16.1",
+    "djangorestframework-simplejwt>=5.5.1",
+    "djoser>=2.3.3",
+    "drf-nested-routers>=0.95.0",
+    "gunicorn>=23.0.0",
+    "pillow>=11.3.0",
+    "psycopg[binary,pool]>=3.2.10",
+    "whitenoise>=6.11.0",
+    "django-cors-headers>=4.9.0",
+    "redis>=6.4.0",
+    "celery>=5.5.3",
+    "django-templated-mail>=1.1.1",
+    "django-celery-beat>=2.8.1",
+    "channels>=4.3.1",
+    "flower>=2.0.1",
+    "drf-spectacular>=0.28.0",
+    "django-redis>=6.0.0",
+    "python-dotenv>=1.1.1",
+]
+
+[dependency-groups]
+dev = [
+    "locust>=2.41.5",
+    "model-bakery>=1.20.5",
+    "pytest>=8.4.2",
+    "pytest-django>=4.11.1",
+    "pytest-watch>=4.2.0",
+]

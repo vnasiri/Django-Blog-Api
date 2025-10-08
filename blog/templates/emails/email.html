@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sending Mail</title>
+</head>
+<body>
+    {% block subject %}
+        New Blog Post: {{ post.title }}
+    {% endblock subject %}
+    {% block html_body %}
+        <h1>Hello</h1>
+        <p>A new post has been published: "{{ post.title }}".<br>Read it here: http://127.0.0.1:8000/posts/{{ post.id }}/</p>
+        <strong> Have a good day. </strong>
+    {% endblock html_body %}
+</body>
+</html>
