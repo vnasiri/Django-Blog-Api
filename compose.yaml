@@ -72,14 +72,6 @@ services:
         reservations:
           cpus: "0.25"
           memory: 128M
-  smtp4dev:
-    image: rnwood/smtp4dev:latest
-    env_file:
-      - ./.env
-    ports:
-      - 3000:80
-      - 25:25
-    restart: always
   celery:
     build:
       context: .
@@ -157,6 +149,14 @@ services:
     networks:
       - backend
     restart: unless-stopped
+  smtp4dev:
+    image: rnwood/smtp4dev:latest
+    env_file:
+      - ./.env
+    ports:
+      - 3000:80
+      - 25:25
+    restart: always
   db:
     image: postgres:18
     env_file:
@@ -196,7 +196,6 @@ services:
     build: 
       context: ./nginx
     volumes:
-      # - ./nginx/conf.d:/etc/nginx/conf.d:ro
       - static_volume:/app/static
       - media_volume:/app/media
     ports:
